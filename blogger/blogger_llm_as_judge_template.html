@@ -1,0 +1,148 @@
+<!-- AHLIMEDIA LLM-AS-JUDGE BLOGGER TEMPLATE -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.7.2/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+:root{--g:#079b6a;--g2:#0bbf86;--b:#1f2b3d;--m:#64748b;--l:#dfe7f1;--bg:#f6f8fb;--r:#be123c}
+html,body{margin:0!important;padding:0!important;overflow:hidden!important;background:var(--bg)!important}
+#gaApp{position:fixed!important;inset:0!important;z-index:2147483647!important;overflow:auto!important;font-family:Inter,Arial,sans-serif;color:var(--b);background:linear-gradient(180deg,#fff,var(--bg));padding:28px;box-sizing:border-box}
+#gaApp *{box-sizing:border-box}
+.ga-shell{max-width:980px;margin:auto}.ga-brand{display:flex;justify-content:center;gap:14px;align-items:center;margin-bottom:26px}.ga-logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px}.ga-title{font-size:30px;font-weight:900;letter-spacing:-.04em}.ga-title span{color:var(--g)}
+.ga-card{background:#fff;border:1px solid var(--l);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 8px 26px rgba(31,43,61,.05)}.ga-page{display:none}.ga-page.active{display:block}
+.ga-upload{border:2px dashed #dbe5ef;border-radius:22px;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:#fafcff;padding:28px}.ga-upload.drag{border-color:var(--g);background:#f0fff9}.ga-upload-icon{font-size:40px;color:#93a4b8}.ga-upload-title{font-size:22px;font-weight:900;margin:10px 0}.ga-upload-sub{color:#8a98ac;font-weight:700}.ga-pill{display:none;margin-top:12px;background:#e7fbf2;color:#087d58;border:1px solid #bdf2dc;border-radius:999px;padding:10px 16px;font-weight:900}.ga-pill.show{display:inline-block}
+.ga-label{display:block;margin:14px 0 8px;color:#8a98ac;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.12em}.ga-select,.ga-input,.ga-textarea{width:100%;border:1px solid var(--l);border-radius:14px;padding:14px;font-size:15px;font-weight:700;font-family:Inter,Arial,sans-serif}.ga-textarea{min-height:96px;resize:vertical;line-height:1.55}.ga-grid{display:grid;grid-template-columns:1fr;gap:14px}.ga-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ga-range-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ga-range-item{background:#f8fafc;border:1px solid #e6edf5;border-radius:14px;padding:12px}.ga-range-head{display:flex;justify-content:space-between;margin-bottom:8px}.ga-range-name{font-size:11px;font-weight:900;color:#64748b}.ga-range-val{font-size:12px;font-weight:900;color:var(--g);background:#e7fbf2;border-radius:999px;padding:4px 8px}.ga-range{width:100%;accent-color:var(--g)}
+.ga-btn{width:100%;border:0;border-radius:15px;background:var(--g);color:#fff;font-size:16px;font-weight:900;padding:18px;margin-top:18px;cursor:pointer;text-transform:uppercase}.ga-btn.secondary{background:#eef3f8;color:var(--b);text-transform:none}.ga-btn.danger{background:#fff1f2;color:var(--r);border:1px solid #fecdd3;text-transform:none}.ga-btn:disabled{opacity:.65;cursor:wait}
+.ga-status{display:none;margin-top:14px;padding:14px;border-radius:14px;font-weight:800;line-height:1.5}.ga-status.show{display:block}.ga-status.ok{background:#ecfdf5;border:1px solid #bbf7d0;color:#047857}.ga-status.err{background:#fff1f2;border:1px solid #fecdd3;color:var(--r)}
+.ga-progress{display:none;height:18px;border-radius:999px;background:#edf2f7;margin-top:14px;position:relative;overflow:hidden}.ga-progress.show{display:block}.ga-bar{height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--g2));transition:.25s}.ga-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.ga-preview{display:none;margin-top:14px;white-space:pre-wrap;max-height:230px;overflow:auto;background:#f8fafc;border:1px solid var(--l);border-radius:14px;padding:14px;color:#475569;font-size:13px}.ga-preview.show{display:block}.ga-img{display:none;text-align:center;margin-top:14px}.ga-img.show{display:block}.ga-img img{max-width:100%;max-height:280px;border-radius:14px;border:1px solid var(--l)}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--l);border-radius:14px;overflow:hidden;margin-top:10px}th,td{padding:10px 12px;border-bottom:1px solid var(--l);font-size:13px;vertical-align:top}th{background:#f8fafc;text-align:left;font-weight:900}tr:last-child td{border-bottom:0}.ga-list{margin:0;padding-left:20px}.ga-list li{margin-bottom:8px;line-height:1.5}.ga-edit{width:100%;min-height:300px;border:1px solid var(--l);border-radius:14px;padding:14px;line-height:1.6}.ga-footer{text-align:center;color:#64748b;font-weight:700;font-size:13px;margin-top:22px}.ga-footer strong{color:var(--g)}
+@media(max-width:760px){#gaApp{padding:14px}.ga-row,.ga-range-grid{grid-template-columns:1fr}.ga-title{font-size:24px}}
+</style>
+
+<div id="gaApp">
+  <div class="ga-shell">
+    <div class="ga-page active" id="pageInput">
+      <div class="ga-brand"><div class="ga-logo">AI</div><div class="ga-title">Ahlimedia <span>Judge</span></div></div>
+      <label class="ga-upload" id="uploadBox" for="fileInput">
+        <input id="fileInput" type="file" style="display:none" accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,.html,.htm">
+        <div><div class="ga-upload-icon">⇧</div><div class="ga-upload-title">Unggah File</div><div class="ga-upload-sub">PDF, DOCX, Excel, CSV, TXT, dan gambar</div><div id="filePill" class="ga-pill">Belum ada file</div></div>
+      </label>
+      <div id="imagePreviewBox" class="ga-img"><img id="imagePreview"></div>
+      <div id="textPreview" class="ga-preview"></div>
+      <button class="ga-btn danger" onclick="clearAll()" id="clearFileBtn" style="display:none">Hapus File</button>
+
+      <div class="ga-card">
+        <label class="ga-label">Jenis Analisis</label>
+        <select class="ga-select" id="analysisMode"><option value="resume">Resume isi file</option><option value="recommendation">Rekomendasi berdasarkan isi file</option></select>
+        <label class="ga-label">Fokus Konten</label>
+        <select class="ga-select" id="targetType"><option value="generic">Generik</option><option value="academic">Akademik</option><option value="business">Bisnis</option><option value="education">Pendidikan</option><option value="data">Data tabel</option></select>
+        <label class="ga-label">Model Analisis</label>
+        <select class="ga-select" id="modelSelect" onchange="toggleCustomModel()">
+          <option value="google/gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option>
+          <option value="openai/gpt-4o-mini">GPT-4o-mini</option>
+          <option value="deepseek/deepseek-v4-flash">DeepSeek V4 Flash</option>
+          <option value="qwen/qwen3.5-9b">Qwen3.5-9B</option>
+          <option value="anthropic/claude-3-haiku">Claude 3 Haiku</option>
+          <option value="custom">Custom model ID</option>
+        </select>
+        <div id="customModelWrap" style="display:none"><label class="ga-label">Custom Model ID</label><input class="ga-input" id="customModel"></div>
+        <div class="ga-range-grid" style="margin-top:14px">
+          <div class="ga-range-item"><div class="ga-range-head"><span class="ga-range-name">Temperature</span><span class="ga-range-val" id="tempVal">0.2</span></div><input id="temp" class="ga-range" type="range" min="0" max="2" step="0.1" value="0.2" oninput="updateLabels()"></div>
+          <div class="ga-range-item"><div class="ga-range-head"><span class="ga-range-name">Top P</span><span class="ga-range-val" id="topPVal">0.95</span></div><input id="topP" class="ga-range" type="range" min="0" max="1" step="0.01" value="0.95" oninput="updateLabels()"></div>
+          <div class="ga-range-item"><div class="ga-range-head"><span class="ga-range-name">Top K</span><span class="ga-range-val" id="topKVal">0</span></div><input id="topK" class="ga-range" type="range" min="0" max="200" step="1" value="0" oninput="updateLabels()"></div>
+          <div class="ga-range-item"><div class="ga-range-head"><span class="ga-range-name">Max Token</span><span class="ga-range-val" id="maxVal">8192</span></div><input id="maxTokens" class="ga-range" type="range" min="0" max="12000" step="100" value="8192" oninput="updateLabels()"></div>
+        </div>
+        <label class="ga-label">Instruksi Tambahan</label>
+        <textarea class="ga-textarea" id="extraInstruction" placeholder="Instruksi opsional..."></textarea>
+        <button class="ga-btn" id="analyzeBtn" onclick="startAnalysis()" disabled>Analisis File Sekarang</button>
+        <div class="ga-progress" id="progress"><div class="ga-bar" id="bar"></div><div class="ga-pct" id="pct">0%</div></div>
+        <div class="ga-status" id="status"></div>
+      </div>
+    </div>
+
+    <div class="ga-page" id="pageReport">
+      <div class="ga-brand"><div class="ga-logo">AI</div><div class="ga-title">Laporan <span>Analisis</span></div></div>
+      <div class="ga-card"><h2 id="reportTitle">Laporan Analisis</h2><div id="reportMeta"></div></div>
+      <div id="reportView"></div>
+
+      <div class="ga-card">
+        <h3>Evaluasi Hasil Analisis</h3>
+        <p>Gunakan 1 sampai 4 model evaluator untuk menilai hasil analisis.</p>
+        <div id="evaluatorList"></div>
+        <div class="ga-row"><button class="ga-btn secondary" onclick="addEvaluator()">Tambah Evaluator</button><button class="ga-btn" onclick="startEvaluation()">Jalankan Evaluasi</button></div>
+        <div class="ga-progress" id="judgeProgress"><div class="ga-bar" id="judgeBar"></div><div class="ga-pct" id="judgePct">0%</div></div>
+        <div class="ga-status" id="judgeStatus"></div>
+      </div>
+
+      <div id="evaluationView"></div>
+
+      <div class="ga-card"><h3>Edit PDF</h3><textarea id="reportEdit" class="ga-edit"></textarea><div class="ga-row"><button class="ga-btn secondary" onclick="backToInput()">Kembali</button><button class="ga-btn" onclick="downloadPdf()">Download PDF</button></div></div>
+    </div>
+    <div class="ga-footer">© 2026 <strong>PT. Ahli Media Consultant</strong><br>Powered by Ahlimedia LLM-as-Judge</div>
+  </div>
+</div>
+
+<script>
+//=======
+// KODE GAS
+// Ganti URL di bawah ini dengan URL Google Apps Script Web App Bapak.
+// Format wajib: https://script.google.com/macros/s/XXXXXXXX/exec
+//=======
+var GENERIC_GAS_URL = 'https://script.google.com/macros/s/ISI_URL_GAS_BAPAK/exec';
+//=======
+// AKHIR KODE GAS
+//=======
+
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+var state={file:null,fileName:'',mimeType:'',base64:'',textContent:'',report:null,reportText:'',lastResult:null,evaluation:null};
+var evaluators=[{}];
+
+function el(id){return document.getElementById(id)}
+function safe(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function num(id,f){var n=Number(el(id).value);return isNaN(n)?f:n}
+function gasReady(){return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(String(GENERIC_GAS_URL||''))}
+function jobId(){return 'job_'+Date.now()+'_'+Math.floor(Math.random()*999999)}
+function updateLabels(){el('tempVal').textContent=num('temp',0.2).toFixed(1);el('topPVal').textContent=num('topP',0.95).toFixed(2);el('topKVal').textContent=String(Math.round(num('topK',0)));el('maxVal').textContent=String(Math.round(num('maxTokens',8192)));renderEvalLabels()}
+function setStatus(id,msg,type){var b=el(id);b.className='ga-status show '+(type==='err'?'err':'ok');b.textContent=msg}
+function progressStart(pid,bid,tid){var p=0;el(pid).classList.add('show');el(bid).style.width='0%';el(tid).textContent='0%';return setInterval(function(){p=Math.min(94,p+Math.floor(Math.random()*3)+1);el(bid).style.width=p+'%';el(tid).textContent=p+'%'},900)}
+function progressDone(timer,pid,bid,tid){clearInterval(timer);el(bid).style.width='100%';el(tid).textContent='100%';setTimeout(function(){el(pid).classList.remove('show')},700)}
+function selectedModel(){var v=el('modelSelect').value;if(v==='custom')return el('customModel').value.trim()||'google/gemini-2.5-flash-lite';return v}
+function toggleCustomModel(){el('customModelWrap').style.display=el('modelSelect').value==='custom'?'block':'none'}
+function aiConfig(){return{model:selectedModel(),temperature:num('temp',0.2),top_p:num('topP',0.95),top_k:Math.round(num('topK',0)),max_tokens:Math.round(num('maxTokens',8192))}}
+
+function readDataUrl(file){return new Promise((res,rej)=>{var r=new FileReader();r.onload=()=>res(r.result||'');r.onerror=rej;r.readAsDataURL(file)})}
+function readText(file){return new Promise(res=>{var r=new FileReader();r.onload=()=>res(r.result||'');r.onerror=()=>res('');r.readAsText(file)})}
+function readBuffer(file){return new Promise((res,rej)=>{var r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsArrayBuffer(file)})}
+async function extractPdf(file){var b=await readBuffer(file);var pdf=await pdfjsLib.getDocument({data:b}).promise;var out=[];for(var i=1;i<=Math.min(pdf.numPages,60);i++){var pg=await pdf.getPage(i);var c=await pg.getTextContent();out.push('Halaman '+i+':\\n'+c.items.map(x=>x.str).join(' '));if(out.join('\\n').length>90000)break}return out.join('\\n\\n').substring(0,90000)}
+async function extractDocx(file){var b=await readBuffer(file);var r=await mammoth.extractRawText({arrayBuffer:b});return String(r.value||'').substring(0,90000)}
+async function extractExcel(file){var b=await readBuffer(file);var wb=XLSX.read(b,{type:'array'});var out=[];wb.SheetNames.slice(0,8).forEach(n=>out.push('SHEET: '+n+'\\n'+XLSX.utils.sheet_to_csv(wb.Sheets[n]).substring(0,18000)));return out.join('\\n\\n').substring(0,90000)}
+async function handleFile(file){if(!file)return;state.file=file;state.fileName=file.name;state.mimeType=file.type||'application/octet-stream';state.textContent='';var du=await readDataUrl(file);state.base64=String(du).split(',')[1]||'';var name=file.name.toLowerCase();if(file.type.indexOf('image/')===0){el('imagePreview').src=du;el('imagePreviewBox').classList.add('show')}else{el('imagePreviewBox').classList.remove('show');if(name.endsWith('.pdf'))state.textContent=await extractPdf(file);else if(name.endsWith('.docx'))state.textContent=await extractDocx(file);else if(name.endsWith('.xlsx')||name.endsWith('.xls'))state.textContent=await extractExcel(file);else state.textContent=await readText(file);el('textPreview').textContent=state.textContent.substring(0,4000);el('textPreview').classList.add('show')}el('filePill').textContent=file.name;el('filePill').classList.add('show');el('clearFileBtn').style.display='block';el('analyzeBtn').disabled=false;setStatus('status','File siap dianalisis.','ok')}
+el('fileInput').addEventListener('change',e=>handleFile(e.target.files[0]));el('uploadBox').addEventListener('dragover',e=>{e.preventDefault();el('uploadBox').classList.add('drag')});el('uploadBox').addEventListener('dragleave',()=>el('uploadBox').classList.remove('drag'));el('uploadBox').addEventListener('drop',e=>{e.preventDefault();el('uploadBox').classList.remove('drag');handleFile(e.dataTransfer.files[0])});
+
+async function postJob(action,payload,jid){await fetch(GENERIC_GAS_URL,{method:'POST',mode:'no-cors',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:action,jobId:jid,payload:payload})})}
+function jsonp(action,params){return new Promise((res,rej)=>{var cb='cb_'+Date.now()+Math.floor(Math.random()*9999);var url=GENERIC_GAS_URL+'?action='+encodeURIComponent(action)+'&callback='+cb;Object.keys(params||{}).forEach(k=>url+='&'+encodeURIComponent(k)+'='+encodeURIComponent(params[k]));var s=document.createElement('script');var t=setTimeout(()=>{cleanup();rej(new Error('Timeout membaca hasil.'))},30000);function cleanup(){clearTimeout(t);try{delete window[cb]}catch(e){} if(s.parentNode)s.parentNode.removeChild(s)}window[cb]=d=>{cleanup();res(d)};s.onerror=()=>{cleanup();rej(new Error('Gagal memanggil GAS.'))};s.src=url;document.body.appendChild(s)})}
+async function poll(jid){for(var i=0;i<150;i++){var r=await jsonp('getJobResult',{jobId:jid});if(r&&r.status==='done')return r;if(r&&r.status==='error')throw new Error(r.friendly_error||r.error||'Job gagal.');await new Promise(r=>setTimeout(r,2000))}throw new Error('Timeout menunggu hasil.')}
+function payload(){var cfg=aiConfig();return{analysisMode:el('analysisMode').value,targetType:el('targetType').value,extraInstruction:el('extraInstruction').value,fileName:state.fileName,mimeType:state.mimeType,base64:state.base64,textContent:state.textContent,model:cfg.model,openrouterModel:cfg.model,temperature:cfg.temperature,top_p:cfg.top_p,top_k:cfg.top_k,max_tokens:cfg.max_tokens,aiConfig:cfg}}
+async function startAnalysis(){if(!state.file)return setStatus('status','Upload file terlebih dahulu.','err');if(!gasReady())return setStatus('status','Ganti URL GAS terlebih dahulu.','err');var timer=progressStart('progress','bar','pct');el('analyzeBtn').disabled=true;try{var jid=jobId();await postJob('startAnalysisJob',payload(),jid);setStatus('status','Server Ahlimedia sedang membuat laporan...','ok');var r=await poll(jid);state.lastResult=r;state.report=r.report;renderReport(r.report);renderEvaluators();el('pageInput').classList.remove('active');el('pageReport').classList.add('active')}catch(e){setStatus('status','Gagal analisis: '+e.message,'err')}finally{progressDone(timer,'progress','bar','pct');el('analyzeBtn').disabled=false}}
+function section(t,h){return'<div class="ga-card"><h3>'+safe(t)+'</h3>'+h+'</div>'}
+function list(a){a=Array.isArray(a)?a:[];return a.length?'<ul class="ga-list">'+a.map(x=>'<li>'+safe(typeof x==='string'?x:JSON.stringify(x))+'</li>').join('')+'</ul>':'<p>Tidak ada data khusus.</p>'}
+function renderReport(r){r=r||{};el('reportTitle').textContent=r.report_title||'Laporan Analisis';el('reportMeta').innerHTML='<b>File:</b> '+safe(state.fileName)+'<br><b>Model:</b> '+safe(state.lastResult.model||selectedModel());var html='';html+=section('Ringkasan Eksekutif','<p>'+safe(r.executive_summary||'')+'</p>');html+=section('Resume Isi File','<p style="white-space:pre-wrap">'+safe(r.file_resume||'')+'</p>');html+=section('Poin Penting',list(r.key_points));html+=section('Rekomendasi',list(r.recommendations));html+=section('Kesimpulan','<p>'+safe(r.conclusion||'')+'</p>');el('reportView').innerHTML=html;state.reportText=(r.report_title||'Laporan Analisis')+'\\n\\n'+(r.executive_summary||'')+'\\n\\n'+(r.file_resume||'');el('reportEdit').value=state.reportText}
+
+function addEvaluator(){if(evaluators.length>=4)return; evaluators.push({}); renderEvaluators()}
+function removeEvaluator(i){evaluators.splice(i,1);if(!evaluators.length)evaluators=[{}];renderEvaluators()}
+function renderEvalLabels(){for(var i=0;i<evaluators.length;i++){['Temp','TopP','TopK','Max'].forEach(k=>{var v=el('eval'+k+'Val'+i);if(v){if(k==='Temp')v.textContent=Number(el('evalTemp'+i).value).toFixed(1);if(k==='TopP')v.textContent=Number(el('evalTopP'+i).value).toFixed(2);if(k==='TopK')v.textContent=String(Math.round(Number(el('evalTopK'+i).value)));if(k==='Max')v.textContent=String(Math.round(Number(el('evalMax'+i).value)))}})}}
+function renderEvaluators(){var box=el('evaluatorList');box.innerHTML='';evaluators.forEach((x,i)=>{var div=document.createElement('div');div.className='ga-card';div.style.boxShadow='none';div.style.background='#f8fafc';div.innerHTML='<h3>Evaluator '+(i+1)+'</h3><label class="ga-label">Model Evaluator</label><select class="ga-select" id="evalModel'+i+'" onchange="toggleEvalCustom('+i+')"><option value="google/gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option><option value="openai/gpt-4o-mini">GPT-4o-mini</option><option value="deepseek/deepseek-v4-flash">DeepSeek V4 Flash</option><option value="qwen/qwen3.5-9b">Qwen3.5-9B</option><option value="anthropic/claude-3-haiku">Claude 3 Haiku</option><option value="custom">Custom model ID</option></select><div id="evalCustomWrap'+i+'" style="display:none"><label class="ga-label">Custom Model ID</label><input class="ga-input" id="evalCustom'+i+'"></div><div class="ga-range-grid" style="margin-top:12px"><div class="ga-range-item"><div class="ga-range-head"><span class="ga-range-name">Temperature</span><span class="ga-range-val" id="evalTempVal'+i+'">0.1</span></div><input class="ga-range" id="evalTemp'+i+'" type="range" min="0" max="2" step="0.1" value="0.1" oninput="renderEvalLabels()"></div><div class="ga-range-item"><div class="ga-range-head"><span class="ga-range-name">Top P</span><span class="ga-range-val" id="evalTopPVal'+i+'">0.95</span></div><input class="ga-range" id="evalTopP'+i+'" type="range" min="0" max="1" step="0.01" value="0.95" oninput="renderEvalLabels()"></div><div class="ga-range-item"><div class="ga-range-head"><span class="ga-range-name">Top K</span><span class="ga-range-val" id="evalTopKVal'+i+'">0</span></div><input class="ga-range" id="evalTopK'+i+'" type="range" min="0" max="200" step="1" value="0" oninput="renderEvalLabels()"></div><div class="ga-range-item"><div class="ga-range-head"><span class="ga-range-name">Max Token</span><span class="ga-range-val" id="evalMaxVal'+i+'">4096</span></div><input class="ga-range" id="evalMax'+i+'" type="range" min="0" max="12000" step="100" value="4096" oninput="renderEvalLabels()"></div></div>'+(i>0?'<button class="ga-btn danger" onclick="removeEvaluator('+i+')">Hapus Evaluator</button>':'');box.appendChild(div)});renderEvalLabels()}
+function toggleEvalCustom(i){el('evalCustomWrap'+i).style.display=el('evalModel'+i).value==='custom'?'block':'none'}
+function collectEvaluators(){var out=[];for(var i=0;i<evaluators.length;i++){var m=el('evalModel'+i).value;if(m==='custom')m=el('evalCustom'+i).value.trim();if(!m)continue;out.push({model:m,temperature:Number(el('evalTemp'+i).value),top_p:Number(el('evalTopP'+i).value),top_k:Math.round(Number(el('evalTopK'+i).value)),max_tokens:Math.round(Number(el('evalMax'+i).value)),aiConfig:{model:m,temperature:Number(el('evalTemp'+i).value),top_p:Number(el('evalTopP'+i).value),top_k:Math.round(Number(el('evalTopK'+i).value)),max_tokens:Math.round(Number(el('evalMax'+i).value))}})}return out}
+async function startEvaluation(){if(!state.report)return;var ev=collectEvaluators();var timer=progressStart('judgeProgress','judgeBar','judgePct');try{var p={fileName:state.fileName,mimeType:state.mimeType,base64:state.base64,textContent:state.textContent,analysisMode:el('analysisMode').value,targetType:el('targetType').value,extraInstruction:el('extraInstruction').value,generatorModel:state.lastResult.model,generatedReport:state.report,generatedReportText:state.reportText,evaluators:ev};var jid=jobId();await postJob('startJudgeEvaluationJob',p,jid);setStatus('judgeStatus','Model evaluator sedang menilai hasil analisis...','ok');var r=await poll(jid);state.evaluation=r.evaluation;renderEvaluation(r.evaluation);setStatus('judgeStatus','Evaluasi selesai.','ok')}catch(e){setStatus('judgeStatus','Gagal evaluasi: '+e.message,'err')}finally{progressDone(timer,'judgeProgress','judgeBar','judgePct')}}
+function avg(vals){var nums=vals.filter(v=>typeof v==='number'&&!isNaN(v));return nums.length?(nums.reduce((a,b)=>a+b,0)/nums.length).toFixed(1):'-'}
+function renderEvaluation(e){var ev=(e&&e.evaluators)||[];var html='';html+=section('Ringkasan Evaluasi','<p><b>Skor Akhir:</b> '+safe(e.aggregate.final_score||0)+'/100</p><p><b>Status:</b> '+safe(e.aggregate.verdict||'-')+'</p><p>'+safe(e.aggregate.consensus_summary||'')+'</p>');html+='<div class="ga-card"><h3>Status Evaluator</h3><table><thead><tr><th>Evaluator</th><th>Model</th><th>Status</th><th>Catatan</th></tr></thead><tbody>'+ev.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+safe(x.evaluator_model)+'</td><td>'+safe(x.status)+'</td><td>'+safe(x.error_note||x.summary||'-')+'</td></tr>').join('')+'</tbody></table></div>';var metrics=[['relevansi','Relevansi'],['akurasi','Akurasi'],['kelengkapan','Kelengkapan'],['groundedness','Groundedness'],['format','Format'],['kejelasan','Kejelasan'],['anti_hallucination','Anti Halusinasi'],['final_score','Skor Akhir']];html+='<div class="ga-card"><h3>Tabel Metrik Evaluasi</h3><table><thead><tr><th>Metrik</th>'+ev.map((x,i)=>'<th>'+safe(x.evaluator_model||('Evaluator '+(i+1)))+'</th>').join('')+'<th>Rata-rata</th></tr></thead><tbody>';metrics.forEach(m=>{var vals=ev.map(x=>x.status==='success'?(m[0]==='final_score'?Number(x.final_score):Number((x.scores||{})[m[0]])):null);html+='<tr><td>'+m[1]+'</td>'+vals.map(v=>'<td>'+(v===null?'Gagal':v)+'</td>').join('')+'<td>'+avg(vals)+'</td></tr>'});html+='</tbody></table></div>';var rows=[['input_tokens','Input Token','sum'],['output_tokens','Output Token','sum'],['total_tokens','Total Token','sum'],['cost','Cost','sum'],['latency_ms','Latency ms','avg'],['temperature','Temperature','-'],['top_p','Top P','-'],['top_k','Top K','-'],['max_tokens','Max Token','-']];html+='<div class="ga-card"><h3>Tabel Token dan Parameter</h3><table><thead><tr><th>Metrik</th>'+ev.map((x,i)=>'<th>'+safe(x.evaluator_model||('Evaluator '+(i+1)))+'</th>').join('')+'<th>Total/Rata-rata</th></tr></thead><tbody>';rows.forEach(r=>{var vals=ev.map(x=>{if(x.status!=='success')return null;if(r[0]==='latency_ms')return Number(x.latency_ms||0);if(['temperature','top_p','top_k','max_tokens'].indexOf(r[0])>=0)return (x.generationConfig||{})[r[0]];return (x.usage||{})[r[0]]});var summary='-';var nums=vals.filter(v=>typeof v==='number'&&!isNaN(v));if(r[2]==='sum')summary=nums.reduce((a,b)=>a+b,0).toFixed(r[0]==='cost'?6:0);if(r[2]==='avg')summary=avg(nums);html+='<tr><td>'+r[1]+'</td>'+vals.map(v=>'<td>'+(v===null?'Gagal':(v===undefined||v===null?'-':v))+'</td>').join('')+'<td>'+summary+'</td></tr>'});html+='</tbody></table></div>';html+=section('Kelemahan Utama',list(e.aggregate.main_weaknesses));html+=section('Saran Revisi',list(e.aggregate.main_revision_suggestions));html+=section('Catatan Risiko',list(e.aggregate.risk_notes));el('evaluationView').innerHTML=html;el('reportEdit').value=state.reportText+'\\n\\nEVALUASI HASIL ANALISIS\\nSkor Akhir: '+(e.aggregate.final_score||0)+'/100\\nStatus: '+(e.aggregate.verdict||'-')}
+function backToInput(){el('pageReport').classList.remove('active');el('pageInput').classList.add('active')}
+function clearAll(){location.reload()}
+function downloadPdf(){var jsPDF=window.jspdf.jsPDF;var pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});var y=16;var lines=pdf.splitTextToSize(el('reportEdit').value,180);lines.forEach(line=>{if(y>280){pdf.addPage();y=16}pdf.text(line,15,y);y+=6});pdf.save('laporan-ahlimedia-judge.pdf')}
+function list(a){a=Array.isArray(a)?a:[];return a.length?'<ul class="ga-list">'+a.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul>':'<p>Tidak ada data khusus.</p>'}
+updateLabels();renderEvaluators();
+</script>

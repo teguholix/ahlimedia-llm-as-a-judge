@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "evaluationType": "llm_as_judges",
+  "generatorModel": "google/gemini-2.5-flash-lite",
+  "averageScore": 87.1,
+  "verdict": "Layak",
+  "metricsTable": {
+    "relevansi": {
+      "Gemini": 88,
+      "GPT-4o-mini": 90,
+      "DeepSeek": 86,
+      "Qwen": 87,
+      "average": 87.8
+    },
+    "akurasi": {
+      "Gemini": 85,
+      "GPT-4o-mini": 89,
+      "DeepSeek": 84,
+      "Qwen": 86,
+      "average": 86.0
+    },
+    "final_score": {
+      "Gemini": 87.3,
+      "GPT-4o-mini": 88.4,
+      "DeepSeek": 85.7,
+      "Qwen": 86.9,
+      "average": 87.1
+    }
+  },
+  "usageTable": {
+    "input_tokens": {
+      "Gemini": 8240,
+      "GPT-4o-mini": 8315,
+      "DeepSeek": 8100,
+      "Qwen": 8290,
+      "total": 32945
+    },
+    "output_tokens": {
+      "Gemini": 720,
+      "GPT-4o-mini": 650,
+      "DeepSeek": 710,
+      "Qwen": 690,
+      "total": 2770
+    },
+    "total_tokens": {
+      "Gemini": 8960,
+      "GPT-4o-mini": 8965,
+      "DeepSeek": 8810,
+      "Qwen": 8980,
+      "total": 35715
+    }
+  }
+}
